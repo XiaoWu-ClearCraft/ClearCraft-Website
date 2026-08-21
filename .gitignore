@@ -1,0 +1,20 @@
+# 配置文件（含数据库/SMTP/插件密钥等敏感信息，勿提交；参考 example-config.yml 创建）
+config.yml
+
+# 插件目录（含插件私密配置，按部署环境独立管理，不纳入版本控制）
+plugins/
+
+# 运行时数据（资源缓存、静态页面、文档内容等，部署时按需提供）
+storage/
+
+# 日志
+logs/
+*.log
+
+# 依赖与构建产物
+node_modules/
+server/dist/
+web/dist/
+
+# 环境变量
+.env

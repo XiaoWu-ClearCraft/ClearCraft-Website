@@ -1,0 +1,74 @@
+@media screen and (min-width: 600px) {
+  div.md {
+    padding: 50px 200px;
+  }
+}
+@media screen and (max-width: 600px) {
+  div.md {
+    padding: 50px 20px;
+  }
+}
+  div.md h1,div.md h2,div.md h3,div.md h4,div.md h5,div.md h6 {
+    margin: 24px 0 16px;
+    font-weight: bold;
+    line-height: 1.2;
+  }
+  
+  div.md h1 {
+    font-size: 2.25em;
+  }
+  
+  div.md h2 {
+    font-size: 1.75em;
+  }
+  
+  div.md h3 {
+    font-size: 1.5em;
+  }
+  
+  div.md blockquote {
+    margin: 16px 0;
+    padding: 0 1em;
+    border-left: 4px solid #ccc;
+    color: #666;
+  }
+  
+  /* 段落样式 */
+  div.md p {
+    margin: 0 0 16px;
+  }
+  
+  /* 列表样式 */
+  div.md ul, ol {
+    margin: 0 0 16px;
+    padding-left: 20px;
+  }
+  
+  div.md li {
+    margin: 0 0 8px;
+  }
+  
+  /* 链接样式 */
+  div.md a {
+    color: #167df0;
+    text-decoration: none;
+  }
+  
+  div.md a:hover {
+    text-decoration: underline;
+  }
+  
+  /* 水平线样式 */
+  div.md hr {
+    border: 0;
+    height: 1px;
+    background: #ccc;
+    margin: 24px 0;
+  }
+  
+  /* 容器样式 */
+  div.md .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+  }

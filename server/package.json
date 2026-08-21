@@ -1,0 +1,36 @@
+{
+  "name": "server",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.0.1",
+    "@fastify/formbody": "^9.0.0",
+    "@fastify/multipart": "^9.0.3",
+    "@fastify/static": "^8.2.0",
+    "adm-zip": "^0.6.0",
+    "argon2": "^0.43.1",
+    "fastify": "^5.3.2",
+    "js-yaml": "^4.1.0",
+    "marked": "^16.0.0",
+    "mysql2": "^3.14.0",
+    "nodemailer": "^7.0.4",
+    "oauth2-server": "^3.1.1",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^24.0.0",
+    "@types/nodemailer": "^6.4.17",
+    "@types/oauth2-server": "^3.0.9",
+    "@types/ws": "^8.18.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3"
+  }
+}

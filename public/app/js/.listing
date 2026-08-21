@@ -1,0 +1,9 @@
+drwxr-xr-x    2 1000       debian           4096 Sep 27 13:02 .
+drwxr-xr-x    5 1000       debian           4096 Jul  5  2025 ..
+-rw-r--r--    1 1000       debian          11058 Dec  3 00:46 auth.js
+-rw-r--r--    1 1000       debian          16495 Dec  3 12:23 chat.js
+-rw-r--r--    1 1000       debian          13165 Apr 19  2025 icon.js
+-rw-r--r--    1 1000       debian          21117 Dec  3 00:48 index.js
+-rw-r--r--    1 1000       debian           1936 Jun 27  2025 main.js
+-rw-r--r--    1 1000       debian           1174 Apr 19  2025 skinviewer.d.ts
+-rw-r--r--    1 1000       debian          28709 Sep 27 13:02 skinviewer.js

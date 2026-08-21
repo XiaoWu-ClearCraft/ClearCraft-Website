@@ -1,0 +1,22 @@
+{
+  "name": "clearcraft",
+  "private": true,
+  "version": "2.0.0",
+  "description": "ClearCraft 官网后端（Node/Fastify/TypeScript 重构版）+ 前端合并项目",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w server",
+    "dev:web": "npm run dev -w web",
+    "build": "npm run build -w web && npm run build -w server",
+    "build:server": "npm run build -w server",
+    "build:web": "npm run build -w web",
+    "start": "pnpm --filter server start",
+    "typecheck": "npm run typecheck -w server"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  }
+}

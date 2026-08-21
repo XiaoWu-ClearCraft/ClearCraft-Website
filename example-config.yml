@@ -1,0 +1,191 @@
+# ============================================================
+# ClearCraft 官网后端 配置示例
+# 复制本文件为 config.yml 并按需修改（config.yml 已被 .gitignore 忽略，不会提交）
+# 注意：ConfigVersion 必须保持 1.1.0，否则程序拒绝启动
+# ============================================================
+
+# 配置文件的版本信息,请不要更改此项
+ConfigVersion: 1.1.0
+
+# 调试模式，开启时会在网页显示错误信息
+debug: true
+
+# Minecraft 服务器对接信息
+Game:
+  # 服务器信息配置
+  Server:
+    # Minecraft 的连接地址
+    Ip: mc.example.com
+    # 是否仅在 Minecraft 服务器在线时才能连接到此网站?
+    Intercept: false
+
+  # 数据库配置
+  Database:
+    # ClearCraft_SQL 数据库的配置（主游戏服数据：玩家表等）
+    ClearCraft_SQL:
+      # 数据库的类型,可用类型如下: MySQL (其他类型会在后续升级开放)
+      Type: MySQL
+      # 数据库的表前缀,通常不需要配置,除非数据库内有重复的表名
+      Prefix: csql_
+      # 以下为 MySQL 的数据库信息
+      MySQL:
+        # 此项必填! 数据库的地址
+        Host: 127.0.0.1
+        # 数据库的端口
+        Port: 3306
+        # 数据库的用户名称
+        User: your_db_user
+        # 数据库的用户密码
+        Password: your_db_password
+        # 数据库的表名称
+        Name: minecraft
+
+    # CMI 数据库的配置（经济/在线时长等）
+    CMI:
+      # 数据库的类型,可用类型如下: MySQL, Ibid
+      # Ibid 的含义为与 ClearCraft_SQL 的配置相同
+      Type: Ibid
+      # 数据库的表前缀
+      Prefix: CMI_
+
+    # LiteBans 数据库的配置（封禁/踢出/警告记录）
+    LiteBans:
+      # 是否启用 LiteBans 功能
+      enable: false
+      # 数据库的类型,可用类型如下: MySQL, Ibid
+      Type: MySQL
+      MySQL:
+        Host: 127.0.0.1
+        Port: 3306
+        User: your_db_user
+        Password: your_db_password
+        Name: mc_litebans
+      # 数据库的表前缀
+      Prefix: litebans_
+
+    # HyperZoneLogin 数据库的配置（外置登录入口，决定头像/皮肤来源）
+    HyperZoneLogin:
+      # 是否启用 HyperZoneLogin 功能
+      enable: true
+      # 数据库的类型,可用类型如下: MySQL, Ibid
+      Type: Ibid
+      # 数据表前缀,此须与插件配置文件中的配置一致! (可以为空)
+      Prefix: hz_
+      # HyperZoneLogin 外置登录服务器的配置
+      # 请使用 入口ID: [Blessing Skin 根地址] 来配置
+      # 入口ID 对应 HyperZoneLogin 的 hz_entry_{入口ID} 表 (入口ID全小写)
+      # 如 clearcraft: https://skins.clearcraft.cn/
+      # 其他项目如"正版","离线","基岩版"等
+      # 使用 "official", "offline", "floodgate"
+      Data:
+        mojang: official
+        offline: offline
+        floodgate: floodgate
+        clearcraft: https://skins.example.com/
+        # ineko: https://skin.ineko.cc/
+        # jushaokeji: https://skins.jushaokeji.top/
+
+  # 控制 MC 服务器方面的配置（礼包码发放、爱发电捐赠奖励等需要）
+  Commands:
+    # 如何配置 MC 服务器，可用方式 RCON
+    Mode: RCON
+    # RCON 的配置，仅在 mode 为 RCON 时生效
+    RCON:
+      # RCON 连接地址
+      Host: 127.0.0.1
+      # RCON 连接端口
+      Port: 25575
+      # RCON 密码
+      Password: your_rcon_password
+      # RCON 连接超时时间
+      TimeOut: 5
+
+# 网站的配置信息
+WebSite:
+  # 网页的名称
+  Name: ClearCraft
+  # 网页的浏览器顶栏图标（png 格式，位于 public/ 或其子目录）
+  Icon: img/favicon.png
+
+  # 网页数据库配置（本系统的业务库：用户/token/通知/申诉/礼包码等）
+  Database:
+    # 数据库的类型 可填写内容如下: MySQL, Ibid
+    Type: MySQL
+    # 数据库的表前缀
+    Prefix: ClearCraftWebSite_
+    # 以下为 MySQL 的数据库信息
+    MySQL:
+      Host: 127.0.0.1
+      Port: 3306
+      User: your_db_user
+      Password: your_db_password
+      Name: clearcraft_cn
+
+  # LiteBans 网页的配置（需要 Game.Database.LiteBans.enable 为 true）
+  LiteBans:
+    enable: true
+    # LiteBans 网页的名称，留空即与 WebSite 使用一个名称
+    Name:
+    # LiteBans 网页的图标，留空即与 WebSite 使用一个图标
+    icon:
+    # 如何访问 LiteBans 站点: host, suffix
+    # host: 使用特定域名/IP 访问（需自行解析域名）
+    # suffix: 在任意域名/IP 访问页面的基础上，将某一个后缀定义为 LiteBans 站点
+    type: host
+    suffix: ban
+    host: ban.example.com
+
+  # API 站点配置（REST API 的入口，前端通过 /api/* 或该域名访问）
+  Api:
+    type: host
+    suffix: api
+    host: api.example.com
+
+  # 玩家站/控制台配置（React SPA 前端，按 hostname 自动分流 home/dashboard 等视图）
+  dashboard:
+    type: host
+    suffix: dashboard
+    host: dashboard.example.com
+
+  # 资源站点，用于存放头像缓存、申诉附件等静态资源
+  resource:
+    enable: true
+    type: host
+    suffix: res
+    host: resource.example.com
+    # 缓存有效期（天），过期后重新获取
+    cache_ttl_days: 15
+
+# 邮件(SMTP)配置，用于申诉通知等
+Email:
+  # 接收申诉通知的管理员邮箱
+  AdminEmail: admin@example.com
+  SMTP:
+    Host: smtp.example.com
+    SMTPAuth: true
+    Username: admin@example.com
+    Password: your_smtp_password
+    SMTPSecure: ssl
+    Port: 465
+    CharSet: UTF-8
+    From:
+      Address: admin@example.com
+      Name: 申诉系统
+  # 最大发送尝试次数
+  MaxAttempts: 1
+
+# 允许跨域(CORS)的来源域名白名单
+CORSAllowedOrigins:
+  - https://www.example.com
+  - https://example.com
+  - https://dashboard.example.com
+  - https://ban.example.com
+  - https://api.example.com
+  - https://resource.example.com
+
+# 实验性功能
+experiment:
+  # 是否开启
+  enable: true
+  # 为 api 的加载速度关闭额外的功能(如服务器状态检测，LiteBans 等)
+  "Turn off extra features": true
