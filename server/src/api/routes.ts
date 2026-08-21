@@ -8,6 +8,7 @@ import { handleAvatar } from './avatar.js'
 import { getBans, getKicks, getWarnings } from './litebans.js'
 import { submitAppeal, listAppeals, decideAppeal } from './appeal.js'
 import { redeemGiftCode, getGiftCodeList } from './giftcode.js'
+import { serverStatus } from './server.js'
 import {
   listNotifications,
   readNotifications,
@@ -95,6 +96,9 @@ export function registerApiRoutes(app: FastifyInstance, opts: { includeRootInfo?
   app.post('/notification/read', readNotifications)
   app.post('/notification/delete', deleteNotifications)
   app.post('/notification/send', sendNotification)
+
+  /* ---------- 服务器状态（原生 MCPing） ---------- */
+  app.get('/server/status', serverStatus)
 
   /* ---------- 管理后台 ---------- */
   app.get('/admin/user/list', listUsers)

@@ -1,8 +1,0 @@
-drwxr-xr-x    5 1000       debian           4096 Jul  5  2025 .
-drwxr-xr-x    4 1000       debian           4096 Dec  3 01:06 ..
-drwxr-xr-x    2 1000       debian           4096 Sep 27 12:52 css
-drwxr-xr-x    2 1000       debian           4096 Jul  5  2025 img
-drwxr-xr-x    2 1000       debian           4096 Sep 27 13:02 js
--rw-r--r--    1 1000       debian           2182 Dec 23  2024 script.js
--rw-r--r--    1 1000       debian            876 Jan 18  2025 style-litebans.css
--rw-r--r--    1 1000       debian           2746 Apr 19  2025 style.css

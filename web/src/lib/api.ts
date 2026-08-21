@@ -137,11 +137,8 @@ export async function getUpdateLog(): Promise<TextContentResponse> {
 }
 
 export async function getServerStatus(): Promise<McStatusResponse> {
-  const response = await fetch('https://api.mcstatus.io/v2/status/java/mc.clearcraft.cn')
-  if (!response.ok) {
-    throw new Error(`获取服务器状态失败: HTTP ${response.status}`)
-  }
-  return (await response.json()) as McStatusResponse
+  const res = await request<{ status: string; data: McStatusResponse }>('/server/status')
+  return res.data
 }
 
 /* ---------------- 通知 ---------------- */

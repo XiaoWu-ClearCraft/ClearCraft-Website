@@ -6,6 +6,7 @@ ClearCraft 官网后端：基于 **Fastify + TypeScript** 从原 PHP 版完整�
 
 - **统一 SPA 托管**：React 前端（Vite + Tailwind + HeroUI）按域名自动分流主页 / 控制台 / LiteBans / OAuth 视图
 - **完整 API**：登录（传统 + Microsoft / Yggdrasil 第三方）、Token 刷新/校验、用户信息与排行榜、头像、礼包码（RCON 发奖）、LiteBans 查询、封禁申诉（附件 + 邮件通知）、通知、管理后台（用户 / 插件 / 文件 / 资源权限）
+- **原生 MCPing**：`/api/server/status` 基于 Minecraft 服务器列表 Ping 协议直连查询服务器状态，**优先解析 `_minecraft._tcp` SRV 记录**，无 SRV 才回退 `host:port`；支持 1.7+ 现代协议与 legacy 0xFE 降级，MOTD 彩色（§ 颜色码 / Chat Component / §x RGB 渐变）渲染
 - **OAuth2**：手写 authorization_code + refresh_token，兼容原 league 表结构
 - **插件系统**：`plugins/<名称>/` 目录即插件，支持 API 路由、页面路由（含 host/通配）、UI 组件注入（`/api/plugin-ui`），启停即时生效
 - **WebSocket 实时通知**：`/ws/notifications` 长连接推送，铃铛角标实时更新，前端零轮询
