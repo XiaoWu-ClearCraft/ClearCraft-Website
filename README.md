@@ -84,6 +84,14 @@ cp example-config.yml config.yml
 pnpm --filter web run build:prod   # 产物输出到 web/dist（base=/dashboard-assets/）
 ```
 
+**API 入口配置**：前端默认使用相对路径 `/api/*`（与站点同源）。如需统一走独立 API 子域（如 `api.clearcraft.cn`），构建时设置环境变量：
+
+```bash
+VITE_API_BASE=https://api.clearcraft.cn pnpm --filter web run build:prod
+```
+
+此时所有 API 请求跨域发往该子域；后端已开启对应 CORS（`CORSAllowedOrigins`），子域需反代到同一 Node 服务。
+
 ### 5. 启动
 
 ```bash
