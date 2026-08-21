@@ -92,6 +92,8 @@ VITE_API_BASE=https://api.clearcraft.cn pnpm --filter web run build:prod
 
 此时所有 API 请求跨域发往该子域；后端已开启对应 CORS（`CORSAllowedOrigins`），子域需反代到同一 Node 服务。
 
+> 注意：当 `WebSite.Api.type: host` 时，`/api/*` 前缀模式会被禁用（返回 404），API 只能经 api 子域（根路径）访问；只有 `suffix` 模式才启用 `/api/*` 前缀。
+
 ### 5. 启动
 
 ```bash

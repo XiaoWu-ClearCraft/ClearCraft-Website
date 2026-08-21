@@ -61,13 +61,16 @@ async function main(): Promise<void> {
     throwFileSizeLimit: false,
   })
 
-  /* ---------- API 路由（统一挂 /api，普通域名用） ---------- */
-  app.register(
-    async (inst) => {
-      registerApiRoutes(inst)
-    },
-    { prefix: '/api' },
-  )
+  /* ---------- API 前缀路由（/api/*）：仅 suffix 或未配置 host 模式时启用。
+     host 模式下前缀失效，API 只能经 api 子域（根路径）访问 ---------- */
+  if (cfg.WebSite.Api?.type !== 'host') {
+    app.register(
+      async (inst) => {
+        registerApiRoutes(inst)
+      },
+      { prefix: '/api' },
+    )
+  }
 
   /* ---------- API host/suffix 模式：根路径同样挂 API 路由，但仅 api host / api suffix 命中 ---------- */
   const isApiRequest = (request: { hostname: string; url: string }): boolean => {
